@@ -1,0 +1,54 @@
+# 長押しでレイヤーが変わるキー(&lt)、コンボ、マウスボタン
+# 長押しの判定は 200ms
+
+## Space を軽く押すとスペース
+tap SPACE
+expect SPACE
+
+## Space を押したまま q で F1、離せば元に戻る
+press SPACE
+wait 300
+tap q
+release SPACE
+tap q
+expect F1 Q
+
+## Space と q を素早く続けて打っても(Space を先に離す)、F1 にならずスペースと q が出る
+press SPACE
+wait 20
+press q
+wait 20
+release SPACE
+release q
+expect +SPACE +Q -SPACE -Q
+
+## 2段目の Esc を軽く押すと Esc、押したまま x・c・v で 1・2・3
+tap #15
+press #15
+wait 300
+tap x
+tap c
+tap v
+release #15
+expect ESCAPE N1 N2 N3
+
+## Enter(親指)を押したまま q で「-」、y で「^」
+press #71
+wait 300
+tap q
+tap y
+release #71
+expect MINUS CARET
+
+## h と j の同時押しで "
+press h
+wait 10
+press j
+wait 30
+release h
+release j
+expect DOUBLE_QUOTES
+
+## マウスの中ボタン
+tap #37
+expect MB3
